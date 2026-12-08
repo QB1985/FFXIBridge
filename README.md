@@ -72,6 +72,14 @@ To run without building: `py ffxi_bridge.py`.
 | `FFXIBridge.iss` | Inno Setup installer script |
 | `README.txt` | End-user instructions shown by the installer |
 
+## Releases
+
+Every push to `main` is built and published automatically by GitHub Actions (`.github/workflows/release.yml`): an installer plus a portable zip. Versions come from the `VERSION` file plus an auto-incrementing patch number (`1.0` → `v1.0.0`, `v1.0.1`, ...). Change `VERSION` to `1.1` to start `v1.1.0`. Pushes that only touch docs or the license don't trigger a release. You can also run the workflow by hand from the Actions tab.
+
+## License
+
+[MIT](LICENSE)
+
 ## Credits
 
 - [ViGEmBus](https://github.com/nefarius/ViGEmBus) © Nefarius Software Solutions (BSD-3-Clause)

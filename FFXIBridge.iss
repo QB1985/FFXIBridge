@@ -2,7 +2,9 @@
 ; Build with Inno Setup 6.3+ (https://jrsoftware.org/isinfo.php), or just run build.bat.
 
 #define MyAppName "FFXI Controller Bridge"
-#define MyAppVersion "1.0.0"
+#ifndef MyAppVersion
+  #define MyAppVersion "1.0.0"
+#endif
 #define MyAppPublisher "FFXI Controller Bridge"
 #define MyAppExeName "ffxi_bridge.exe"
 ; Put the official ViGEmBus installer (from its GitHub releases page) in the redist folder.
@@ -33,6 +35,7 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription:
 [Files]
 Source: "dist\ffxi_bridge\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "README.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
 Source: "redist\{#ViGEmInstaller}"; DestDir: "{tmp}"; Flags: deleteafterinstall; Check: not ViGEmBusInstalled
 
 [Icons]
