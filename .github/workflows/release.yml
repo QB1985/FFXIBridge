@@ -30,6 +30,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       VIGEM_FILE: ViGEmBus_1.22.0_x64_x86_arm64.exe
+      # vgamepad otherwise launches the interactive ViGEmBus installer during pip install
+      VGAMEPAD_SKIP_VIGEMBUS_INSTALL: "true"
 
     steps:
       - uses: actions/checkout@v4
@@ -55,6 +57,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python packages
+        timeout-minutes: 10
         run: python -m pip install --upgrade pip pygame-ce vgamepad pyinstaller
 
       - name: Stamp version into the app
