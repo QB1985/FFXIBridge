@@ -38,7 +38,7 @@ Works with retail, Windower and Ashita.
 - **Controller slots:** which XInput slots are connected, which one is the input, and which one is the bridge's own virtual pad (excluded automatically to avoid loops)
 - **Input source:** Auto, or pick slot 1–4
 - **Live input view:** sticks, triggers, bumpers, D-pad, face buttons
-- **Bridge controls:** start/stop, virtual pad slot, updates per second, rumble passthrough, autostart
+- **Bridge controls:** start/stop, virtual pad slot, updates per second, rumble passthrough, autostart (starts the virtual controller automatically only when launched from Steam, so opening the bridge at the PC never adds a second controller)
 
 ## Troubleshooting
 

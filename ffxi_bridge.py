@@ -44,7 +44,7 @@ except Exception as exc:  # missing package or ViGEmClient DLL problem
     vg = None
     VG_IMPORT_ERROR = str(exc)
 
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 APP_DIR = os.path.dirname(os.path.abspath(sys.argv[0]))
 # Settings and logs live in %APPDATA% so they're writable when the app is
 # installed under Program Files.
@@ -637,7 +637,7 @@ def main():
         Button((694, 318, 134, 22), lambda: f"Rumble: {'on' if app.settings['rumble'] else 'off'}",
                toggle("rumble", "Rumble passthrough"), lambda: app.settings["rumble"]),
         Button((694, 344, 134, 22), lambda: f"Autostart: {'on' if app.settings['autostart'] else 'off'}",
-               toggle("autostart", "Start bridge on launch"), lambda: app.settings["autostart"]),
+               toggle("autostart", "Start bridge on launch from Steam"), lambda: app.settings["autostart"]),
     ]
     choices = ["auto", 0, 1, 2, 3]
     for i, v in enumerate(choices):
@@ -646,8 +646,15 @@ def main():
         buttons.append(Button((x, 268, w, 28), "Auto" if v == "auto" else str(v + 1), set_slot(v),
                               (lambda v=v: app.settings["input_slot"] == v)))
 
+    # Only create the virtual controller automatically when launched from Steam.
+    # Opened at the PC, the bridge just shows input, so it never adds a second
+    # controller beside the real one that a game could latch onto.
     if app.settings["autostart"]:
-        app.start_bridge()
+        if app.env["steam"]:
+            app.start_bridge()
+        else:
+            app.log("Not launched from Steam: virtual controller not started automatically. "
+                    "Press START BRIDGE to start it.")
 
     clock = pygame.time.Clock()
     next_draw = 0.0
