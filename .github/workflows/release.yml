@@ -43,11 +43,12 @@ jobs:
         run: |
           $base = (Get-Content VERSION -Raw).Trim()
           $prefix = "v$base."
-          $patches = git tag --list "$prefix*" | ForEach-Object {
+          # @() keeps this an array, so an existing patch 0 isn't treated as "none"
+          $patches = @(git tag --list "$prefix*" | ForEach-Object {
             $p = $_.Substring($prefix.Length)
             if ($p -match '^\d+$') { [int]$p }
-          }
-          $next = if ($patches) { ($patches | Measure-Object -Maximum).Maximum + 1 } else { 0 }
+          })
+          $next = if ($patches.Count -gt 0) { ($patches | Measure-Object -Maximum).Maximum + 1 } else { 0 }
           $version = "$base.$next"
           "version=$version" >> $env:GITHUB_OUTPUT
           Write-Host "Releasing v$version"
